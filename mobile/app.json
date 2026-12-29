@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "TrueMark",
+    "slug": "truemark",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "scheme": "truemark",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "TrueMark uses the camera to scan product QR codes and barcodes."
+      }
+    },
+    "android": {
+      "softwareKeyboardLayoutMode": "resize",
+      "adaptiveIcon": {
+        "backgroundColor": "#16130f",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": ["CAMERA"]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow TrueMark to scan product QR codes and barcodes.",
+          "barcodeScannerEnabled": true
+        }
+      ]
+    ],
+    "extra": {
+      "apiUrl": "http://192.168.29.112:3000"
+    }
+  }
+}

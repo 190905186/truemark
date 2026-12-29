@@ -1,0 +1,13 @@
+{
+  "name": "truemark",
+  "private": true,
+  "scripts": {
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down",
+    "chain": "npm --prefix blockchain run node",
+    "seed": "npm --prefix blockchain run seed",
+    "web": "npm --prefix web run dev",
+    "mobile": "npm --prefix mobile start",
+    "test": "npm --prefix blockchain test"
+  }
+}

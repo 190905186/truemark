@@ -1,0 +1,14 @@
+node_modules
+.next
+dist
+artifacts
+cache
+coverage
+types
+.env
+.env.*
+!.env.example
+shared/deployment.json
+shared/metadata.json
+shared/scans.json
+mobile/.expo

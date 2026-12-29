@@ -1,0 +1,30 @@
+services:
+  chain:
+    build: ./blockchain
+    ports:
+      - "8545:8545"
+    volumes:
+      - ./shared:/shared
+    environment:
+      SHARED_DIR: /shared
+      RPC_URL: http://127.0.0.1:8545
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('fs').accessSync('/shared/deployment.json')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  web:
+    build: ./web
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./shared:/shared
+    environment:
+      SHARED_DIR: /shared
+      RPC_URL: http://chain:8545
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+    depends_on:
+      chain:
+        condition: service_healthy
